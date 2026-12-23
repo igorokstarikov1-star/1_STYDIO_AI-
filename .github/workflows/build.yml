@@ -1,0 +1,48 @@
+name: Build APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    env:
+      V: 4.3-stable
+      GODOT_ANDROID_KEYSTORE_DEBUG_PATH: /home/runner/debug.keystore
+      GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
+      GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Unpack project
+        run: |
+          if [ -f 1_STYDIO_AI.zip ]; then unzip -q -o 1_STYDIO_AI.zip; else mkdir stydio_ai && cp -r client server stydio_ai/; fi
+      - name: Install Godot
+        run: |
+          base=https://github.com/godotengine/godot-builds/releases/download/$V
+          wget -q $base/Godot_v${V}_linux.x86_64.zip $base/Godot_v${V}_export_templates.tpz
+          unzip -q Godot_v${V}_linux.x86_64.zip
+          mv Godot_v${V}_linux.x86_64 godot
+          mkdir -p ~/.local/share/godot/export_templates/4.3.stable ~/.config/godot
+          unzip -q -j Godot_v${V}_export_templates.tpz -d ~/.local/share/godot/export_templates/4.3.stable
+          keytool -genkeypair -keystore ~/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug"
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/java_sdk_path = "%s"\n' "$ANDROID_HOME" "$JAVA_HOME" > ~/.config/godot/editor_settings-4.3.tres
+      - name: Test server
+        run: python3 stydio_ai/server/test_server.py
+      - name: Check scripts
+        run: |
+          ./godot --headless --path stydio_ai/client --import 2>&1 | tee check.log
+          timeout 120 ./godot --headless --path stydio_ai/client --quit-after 200 2>&1 | tee -a check.log
+          if grep -E "SCRIPT ERROR|Parse Error" check.log; then exit 1; fi
+      - name: Export APK
+        run: |
+          mkdir out
+          ./godot --headless --path stydio_ai/client --export-debug Android "$PWD/out/1_STYDIO_AI.apk"
+          test -s out/1_STYDIO_AI.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 1_STYDIO_AI-apk
+          path: out/1_STYDIO_AI.apk
+          
