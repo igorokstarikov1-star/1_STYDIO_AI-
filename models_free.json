@@ -1,5 +1,4 @@
 {"models": [
- {"id": "glm", "name": "STYDIO Розумна", "provider": "openai", "model": "z-ai/glm-5.3-flash", "key_env": "NVIDIA_API_KEY", "base_url": "https://integrate.api.nvidia.com/v1", "tokens_param": "max_tokens"},
- {"id": "kimi", "name": "STYDIO Pro", "provider": "openai", "model": "moonshotai/kimi-k3.1-pro", "key_env": "NVIDIA_API_KEY", "base_url": "https://integrate.api.nvidia.com/v1", "tokens_param": "max_tokens"},
- {"id": "nemotron", "name": "STYDIO Швидка", "provider": "openai", "model": "nvidia/nemotron-3.5-lightning-30b-a3b", "key_env": "NVIDIA_API_KEY", "base_url": "https://integrate.api.nvidia.com/v1", "tokens_param": "max_tokens"}
+ {"id": "nemotron", "name": "STYDIO Швидка", "provider": "openai", "model": "nvidia/nemotron-3.5-lightning-30b-a3b", "key_env": "NVIDIA_API_KEY", "base_url": "https://integrate.api.nvidia.com/v1", "tokens_param": "max_tokens"},
+ {"id": "eyes", "name": "STYDIO Зір", "provider": "openai", "vision": true, "model": "nvidia/nemotron-3.5-super-vl-120b-a12b", "key_env": "NVIDIA_API_KEY", "base_url": "https://integrate.api.nvidia.com/v1", "tokens_param": "max_tokens", "max_tokens": 1024, "extra": {"chat_template_kwargs": {"enable_thinking": false}}}
 ]}
