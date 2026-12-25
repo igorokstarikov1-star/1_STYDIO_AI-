@@ -6,7 +6,6 @@ jobs:
   apk:
     runs-on: ubuntu-24.04
     env:
-      V: 4.5-stable
       GODOT_ANDROID_KEYSTORE_DEBUG_PATH: /home/runner/debug.keystore
       GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
       GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
@@ -19,6 +18,8 @@ jobs:
       - name: Unpack project
         run: |
           if [ -f 1_STYDIO_AI.zip ]; then unzip -q -o 1_STYDIO_AI.zip; else mkdir stydio_ai && cp -r client server stydio_ai/; fi
+      - name: Read Godot version
+        run: echo "V=$(cat stydio_ai/client/godot_version.txt 2>/dev/null || echo 4.7.2-stable)" >> "$GITHUB_ENV"
       - name: Keep navigation buttons visible
         run: echo 'screen/immersive_mode=false' >> stydio_ai/client/export_presets.cfg
       - name: Install Godot
@@ -27,10 +28,10 @@ jobs:
           wget -q $base/Godot_v${V}_linux.x86_64.zip $base/Godot_v${V}_export_templates.tpz
           unzip -q Godot_v${V}_linux.x86_64.zip
           mv Godot_v${V}_linux.x86_64 godot
-          mkdir -p ~/.local/share/godot/export_templates/4.5.stable ~/.config/godot
-          unzip -q -j Godot_v${V}_export_templates.tpz -d ~/.local/share/godot/export_templates/4.5.stable
+          mkdir -p ~/.local/share/godot/export_templates/${V%-stable}.stable ~/.config/godot
+          unzip -q -j Godot_v${V}_export_templates.tpz -d ~/.local/share/godot/export_templates/${V%-stable}.stable
           keytool -genkeypair -keystore ~/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug"
-          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/java_sdk_path = "%s"\n' "$ANDROID_HOME" "$JAVA_HOME" > ~/.config/godot/editor_settings-4.5.tres
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/java_sdk_path = "%s"\n' "$ANDROID_HOME" "$JAVA_HOME" > ~/.config/godot/editor_settings-$(echo ${V%-stable} | cut -d. -f1,2).tres
       - name: Test server
         run: python3 stydio_ai/server/test_server.py
       - name: Check scripts
