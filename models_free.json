@@ -1,4 +1,6 @@
 {"models": [
  {"id": "nemotron", "name": "STYDIO Швидка", "provider": "openai", "model": "nvidia/nemotron-3.5-lightning-30b-a3b", "key_env": "NVIDIA_API_KEY", "base_url": "https://integrate.api.nvidia.com/v1", "tokens_param": "max_tokens"},
- {"id": "eyes", "name": "STYDIO Зір", "provider": "openai", "vision": true, "model": "nvidia/nemotron-3.5-super-vl-120b-a12b", "key_env": "NVIDIA_API_KEY", "base_url": "https://integrate.api.nvidia.com/v1", "tokens_param": "max_tokens", "max_tokens": 1024, "extra": {"chat_template_kwargs": {"enable_thinking": false}}}
+ {"id": "omni", "name": "STYDIO Зір 1", "provider": "openai", "vision": true, "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning", "key_env": "NVIDIA_API_KEY", "base_url": "https://integrate.api.nvidia.com/v1", "tokens_param": "max_tokens", "max_tokens": 1024, "extra": {"chat_template_kwargs": {"enable_thinking": false}}},
+ {"id": "minimax", "name": "STYDIO Зір 2", "provider": "openai", "vision": true, "model": "minimaxai/minimax-m3.1-flash", "key_env": "NVIDIA_API_KEY", "base_url": "https://integrate.api.nvidia.com/v1", "tokens_param": "max_tokens", "max_tokens": 1024},
+ {"id": "eyes", "name": "STYDIO Зір 3", "provider": "openai", "vision": true, "model": "nvidia/nemotron-3.5-super-vl-120b-a12b", "key_env": "NVIDIA_API_KEY", "base_url": "https://integrate.api.nvidia.com/v1", "tokens_param": "max_tokens", "max_tokens": 1024, "extra": {"chat_template_kwargs": {"enable_thinking": false}}}
 ]}
